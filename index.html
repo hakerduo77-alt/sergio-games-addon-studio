@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sergio Games Addon Studio — Mods & Addons de Minecraft</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#07090e',
+              panel: '#0f131c',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#07090e] text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- Fondo con resplandores sutiles -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-[420px] bg-emerald-500/15 blur-[120px] rounded-full"></div>
+    <div class="absolute top-1/3 -right-32 w-[60vw] max-w-xl h-[360px] bg-cyan-500/10 blur-[120px] rounded-full"></div>
+  </div>
+
+  <!-- Barra de navegación -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07090e]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <!-- Logo SVG inspirado en bloque de Minecraft -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.3v6.5l-6-3.3V9.8zm14 6.5l-6 3.3v-6.5l6-3.3v6.5z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-sm sm:text-base block leading-none">Sergio Games</span>
+          <span class="text-[11px] font-semibold tracking-wider uppercase text-emerald-400">Addon Studio</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+        <a href="#proceso" class="hover:text-white transition">Cómo funciona</a>
+        <a href="#pedir" class="hover:text-white transition">Pedir Addon</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <a href="#pedir" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+        Enviar Idea
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-emerald-300 text-xs font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Minecraft Bedrock &amp; Java • Addons a medida
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
+        Creamos mods y addons que transforman tu
+        <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Minecraft</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Mobs personalizados, armas con habilidades únicas, mochilas, biomas y mecánicas completas. Explora nuestros proyectos o envíanos la idea del addon que siempre soñaste jugar.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#pedir" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base transition shadow-xl shadow-emerald-500/25">
+          Pedir un Addon ahora
+        </a>
+        <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm sm:text-base transition">
+          Ver Catálogo
+        </a>
+      </div>
+
+      <!-- Estadísticas rápidas -->
+      <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-4xl mx-auto">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="text-2xl sm:text-3xl font-black text-white">1.21+</div>
+          <div class="text-xs text-slate-400 mt-1">Compatible actual</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">Custom</div>
+          <div class="text-xs text-slate-400 mt-1">Mobs, Armas y UI</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="text-2xl sm:text-3xl font-black text-cyan-400">0 Lag</div>
+          <div class="text-xs text-slate-400 mt-1">Optimizado móvil/PC</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="text-2xl sm:text-3xl font-black text-white">Directo</div>
+          <div class="text-xs text-slate-400 mt-1">Buzón del estudio</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo filtrable -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Proyectos destacados</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Catálogo del Estudio</h2>
+        </div>
+
+        <!-- Filtros -->
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition">Todos</button>
+          <button data-filter="mobs" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">Mobs</button>
+          <button data-filter="armas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">Armas</button>
+          <button data-filter="utilidad" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">Utilidad</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="addonGrid">
+        <!-- Card 1 -->
+        <article data-cat="mobs" class="addon-card group rounded-3xl bg-[#0f131c] border border-white/10 hover:border-emerald-500/40 p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Disponible</span>
+              <span class="text-xs font-medium text-slate-400">Bedrock .mcaddon</span>
+            </div>
+            <h3 class="text-xl font-black text-white group-hover:text-emerald-300 transition">El Ola Ola Pasa Pasa Horror</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Addon de terror para Minecraft Bedrock. Descárgalo directamente en formato <code class="text-emerald-300">.mcaddon</code> y prepárate para el susto.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between gap-3">
+            <a href="https://www.mediafire.com/file/cb6a87zdgizsaz1/El_ola_ola_pasa_pasa_horror.mcaddon/file" target="_blank" rel="noopener noreferrer"
+              class="flex-1 text-center px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-md shadow-emerald-500/20">
+              Descargar (MediaFire)
+            </a>
+            <a href="#pedir" class="text-xs font-semibold text-slate-400 hover:text-emerald-400 transition">
+              Pedir similar
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Simple y rápido</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">¿Cómo se crea tu Addon?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white/[0.03] border border-white/10 p-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-black flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-lg text-white">Envías tu idea</h3>
+          <p class="text-sm text-slate-400 mt-2">Llenas el formulario de abajo con tu edición, versión y los detalles de lo que te gustaría ver en el juego.</p>
+        </div>
+        <div class="rounded-3xl bg-white/[0.03] border border-white/10 p-6">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 font-black flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-lg text-white">Diseño y código</h3>
+          <p class="text-sm text-slate-400 mt-2">Creamos modelos, texturas, comportamientos y balance para que funcione fluido en celular, consola o PC.</p>
+        </div>
+        <div class="rounded-3xl bg-white/[0.03] border border-white/10 p-6">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 font-black flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-lg text-white">Pruebas y entrega</h3>
+          <p class="text-sm text-slate-400 mt-2">Se testea el addon sin errores y te llega la respuesta directo desde el correo del estudio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Peticiones -->
+    <section id="pedir" class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+      <div class="rounded-[2rem] bg-gradient-to-b from-[#121826] to-[#0b0e16] border border-white/10 p-6 sm:p-10 shadow-2xl">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Buzón directo</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Pide tu Addon personalizado</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">
+            Tu mensaje se envía directamente al correo oficial del estudio:
+            <span class="text-emerald-300 font-semibold">hakerduo77@gmail.com</span>
+          </p>
+        </div>
+
+        <!-- Formulario con ambas opciones: Envío automático (FormSubmit) y Gmail/Correo directo -->
+        <form id="addonForm" action="https://formsubmit.co/hakerduo77@gmail.com" method="POST" target="_blank" class="space-y-5">
+          <input type="hidden" name="_subject" value="Nueva petición — Sergio Games Addon Studio">
+          <input type="hidden" name="_template" value="table">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Tu nombre o Gamertag</span>
+              <input type="text" name="Nombre" required placeholder="Ej. StevePro123"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Tu correo o Discord (para responderte)</span>
+              <input type="text" name="Contacto" required placeholder="Ej. tu@correo.com o @usuario"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Edición</span>
+              <select name="Edicion" class="mt-2 w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition">
+                <option value="Minecraft Bedrock">Minecraft Bedrock</option>
+                <option value="Minecraft Java">Minecraft Java</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Versión</span>
+              <input type="text" name="Version" required placeholder="Ej. 1.21.50"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Categoría</span>
+              <select name="Categoria" class="mt-2 w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition">
+                <option value="Mobs / Criaturas">Mobs / Criaturas</option>
+                <option value="Armas / Armaduras">Armas / Armaduras</option>
+                <option value="Bloques / Biomas">Bloques / Biomas</option>
+                <option value="Utilidad / Mecánicas">Utilidad / Mecánicas</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="block">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Describe tu idea</span>
+              <span id="charCount" class="text-xs text-slate-500">0 / 800</span>
+            </div>
+            <textarea id="ideaInput" name="Idea" maxlength="800" required rows="5"
+              placeholder="Cuéntanos qué debe hacer el addon, poderes, texturas, crafteos, jefes, sonidos..."
+              class="mt-2 w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition resize-y"></textarea>
+          </label>
+
+          <!-- Caja de mensaje de estado -->
+          <div id="statusBox" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button id="submitBtn" type="submit"
+              class="flex-1 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base transition shadow-lg shadow-emerald-500/20">
+              Enviar directo (Automático)
+            </button>
+            <button id="mailtoBtn" type="button"
+              class="flex-1 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm sm:text-base transition">
+              Enviar por Gmail / Correo
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 text-center">
+            Puedes enviarlo directo desde aquí o abrir tu aplicación de correo con el mensaje ya redactado para <span class="text-slate-300">hakerduo77@gmail.com</span>.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 mb-12">
+      <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-8">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        <details class="group rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+          <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">
+            ¿Hacen addons para celular (Bedrock)?
+            <span class="text-emerald-400 group-open:rotate-45 transition text-xl">+</span>
+          </summary>
+          <p class="text-sm text-slate-400 mt-3">Sí, nos enfocamos en que funcionen fluido tanto en Android/iOS como en Windows y consolas.</p>
+        </details>
+        <details class="group rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+          <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">
+            ¿Cómo sé que llegó mi petición?
+            <span class="text-emerald-400 group-open:rotate-45 transition text-xl">+</span>
+          </summary>
+          <p class="text-sm text-slate-400 mt-3">Al enviar el formulario verás un mensaje de confirmación en pantalla y tu idea llegará directo al correo oficial de Sergio Games Addon Studio.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#05070b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div>
+        <span class="font-bold text-white">Sergio Games Addon Studio</span> — © 2026 Todos los derechos reservados.
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="copyEmailBtn" class="hover:text-emerald-400 transition font-medium">
+          hakerduo77@gmail.com (copiar)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filtro del catálogo
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const addonCards = document.querySelectorAll('.addon-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-emerald-500', 'text-slate-950');
+          b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.add('bg-emerald-500', 'text-slate-950');
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+
+        const filter = btn.dataset.filter;
+        addonCards.forEach(card => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Contador de caracteres
+    // Envío del formulario (2 opciones: FormSubmit directo y app de correo mailto)
+    const form = document.getElementById('addonForm');
+    const mailtoBtn = document.getElementById('mailtoBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    function showStatus(msg, type) {
+      statusBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-red-500/10', 'border-red-500/30', 'text-red-300');
+      if (type === 'success') {
+        statusBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+      } else {
+        statusBox.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-300');
+      }
+      statusBox.textContent = msg;
+    }
+
+    // Opción 1: Envío automático por FormSubmit (se abre en pestaña nueva)
+    form.addEventListener('submit', () => {
+      showStatus('¡Enviando tu petición directo a hakerduo77@gmail.com! Revisa la pestaña nueva para confirmar.', 'success');
+    });
+
+    // Opción 2: Abrir en app de correo (Gmail / Correo)
+    mailtoBtn.addEventListener('click', () => {
+      const f = new FormData(form);
+      const subject = encodeURIComponent('Petición de Addon — Sergio Games Addon Studio');
+      const body = encodeURIComponent(
+        `Nombre/Gamertag: ${f.get('Nombre') || ''}\n` +
+        `Contacto: ${f.get('Contacto') || ''}\n` +
+        `Edición: ${f.get('Edicion') || ''}\n` +
+        `Versión: ${f.get('Version') || ''}\n` +
+        `Categoría: ${f.get('Categoria') || ''}\n\n` +
+        `Idea:\n${f.get('Idea') || ''}`
+      );
+      showStatus('Abriendo tu aplicación de correo con el mensaje listo para enviar a hakerduo77@gmail.com...', 'success');
+      window.location.href = `mailto:hakerduo77@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // Copiar correo al portapapeles (compatible con iframe)
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = 'hakerduo77@gmail.com';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      const original = copyEmailBtn.textContent;
+      copyEmailBtn.textContent = '¡Correo copiado!';
+      setTimeout(() => { copyEmailBtn.textContent = original; }, 2000);
+    });
+  </script>
+</body>
+</html>
