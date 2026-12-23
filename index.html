@@ -193,7 +193,7 @@
         </div>
 
         <!-- Formulario con ambas opciones: Envío automático (FormSubmit) y Gmail/Correo directo -->
-        <form id="addonForm" action="https://formsubmit.co/hakerduo77@gmail.com" method="POST" target="_blank" class="space-y-5">
+        <form id="addonForm" action="https://formsubmit.co/ajax/hakerduo77@gmail.com" method="POST" class="space-y-5">
           <input type="hidden" name="_subject" value="Nueva petición — Sergio Games Addon Studio">
           <input type="hidden" name="_template" value="table">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -325,7 +325,7 @@
     });
 
     // Contador de caracteres
-    // Envío del formulario (2 opciones: FormSubmit directo y app de correo mailto)
+    // Envío del formulario (FormSubmit AJAX y app de correo mailto)
     const form = document.getElementById('addonForm');
     const mailtoBtn = document.getElementById('mailtoBtn');
     const statusBox = document.getElementById('statusBox');
@@ -340,13 +340,49 @@
       statusBox.textContent = msg;
     }
 
-    // Opción 1: Envío automático por FormSubmit (se abre en pestaña nueva)
-    form.addEventListener('submit', () => {
-      showStatus('¡Enviando tu petición directo a hakerduo77@gmail.com! Revisa la pestaña nueva para confirmar.', 'success');
+    // Opción 1: Envío automático por FormSubmit sin abandonar la página
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      showStatus('Enviando tu petición...', 'success');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        if (!response.ok || !result || result.success !== 'true') {
+          const errorCode = response.status ? ` (${response.status})` : '';
+          showStatus(`No se pudo enviar${errorCode}. No se envió el mensaje. Intenta con “Enviar por Gmail / Correo” debajo.`, 'error');
+          return;
+        }
+
+        showStatus('¡Petición enviada! Si no aparece en tu bandeja, revisa la carpeta de spam.', 'success');
+        form.reset();
+      } catch {
+        showStatus('No se pudo conectar con el servicio de correo. No se envió el mensaje; intenta con “Enviar por Gmail / Correo” debajo.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
     });
 
     // Opción 2: Abrir en app de correo (Gmail / Correo)
     mailtoBtn.addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+
       const f = new FormData(form);
       const subject = encodeURIComponent('Petición de Addon — Sergio Games Addon Studio');
       const body = encodeURIComponent(
