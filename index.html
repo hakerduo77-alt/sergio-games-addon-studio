@@ -325,6 +325,12 @@
     });
 
     // Contador de caracteres
+    const ideaInput = document.getElementById('ideaInput');
+    const charCount = document.getElementById('charCount');
+    ideaInput.addEventListener('input', () => {
+      charCount.textContent = `${ideaInput.value.length} / 800`;
+    });
+
     // Envío del formulario (FormSubmit AJAX y app de correo mailto)
     const form = document.getElementById('addonForm');
     const mailtoBtn = document.getElementById('mailtoBtn');
@@ -363,7 +369,7 @@
           result = null;
         }
 
-        if (!response.ok || !result || result.success !== 'true') {
+        if (!response.ok || !result || (result.success !== true && result.success !== 'true')) {
           const errorCode = response.status ? ` (${response.status})` : '';
           showStatus(`No se pudo enviar${errorCode}. No se envió el mensaje. Intenta con “Enviar por Gmail / Correo” debajo.`, 'error');
           return;
